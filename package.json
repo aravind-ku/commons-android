@@ -1,0 +1,26 @@
+{
+  "name": "community-chat",
+  "version": "1.0.0",
+  "description": "Secure community chat: direct messages, groups, photo/video sharing and a private profile vault",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "genkey": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\""
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.2.0",
+    "cookie": "^1.0.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.0",
+    "nodemailer": "^6.9.16",
+    "prettier": "^3.3.3",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}

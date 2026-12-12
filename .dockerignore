@@ -1,0 +1,13 @@
+node_modules
+data
+uploads
+.env
+docker.env
+.git
+.gitignore
+*.zip
+Dockerfile
+docker-compose.yml
+.dockerignore
+npm-debug.log*
+android-app

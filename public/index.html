@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commons – community chat</title>
+  <meta name="theme-color" content="#3390ec">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <section id="auth" class="auth" hidden>
+    <div class="auth-card">
+      <h1>Commons</h1>
+      <p class="lede">A private place for your community to talk, share and stay in touch.</p>
+      <form id="authForm">
+        <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="24"></label>
+        <label class="reg" hidden>Display name<input name="displayName" maxlength="40" autocomplete="name"></label>
+        <label class="reg" hidden>Email address<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label>
+        <label class="reg" hidden>Invite code (if your community uses one)<input name="inviteCode" autocomplete="off"></label>
+        <p id="authErr" class="err" role="alert"></p>
+        <button class="primary" id="authBtn">Sign in</button>
+      </form>
+      <button class="link" id="authToggle" type="button">New here? Create an account</button>
+      <button class="link" id="forgotBtn" type="button">Forgot your password?</button>
+      <form id="tfaForm" hidden>
+        <h2 class="auth-step">Two-step verification</h2>
+        <p class="hint">Open your authenticator app and enter the 6-digit code, or use one of your backup codes.</p>
+        <label>Code<input name="code" autocomplete="one-time-code" maxlength="20" required></label>
+        <p id="tfaErr" class="err" role="alert"></p>
+        <button class="primary">Verify and sign in</button>
+        <button type="button" class="link" id="tfaBack">Back to sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <aside class="side">
+      <header class="side-head">
+        <button id="themeBtn" class="tool" aria-label="Switch light or dark theme">◐</button>
+        <strong class="brand">Commons</strong>
+        <button id="newBtn" class="fab" aria-label="Start a chat">+</button>
+      </header>
+      <nav class="apps" aria-label="Community apps">
+        <button id="feedBtn" class="app-feed"><span>📸</span>Feed</button>
+        <button id="reelsBtn" class="app-reels"><span>🎬</span>Reels</button>
+        <button id="blogBtn" class="app-blog"><span>✍️</span>Blog</button>
+        <button id="jobsBtn" class="app-jobs"><span>💼</span>Jobs</button>
+      </nav>
+      <div id="verifyBar" class="verifybar" hidden></div>
+      <nav class="tabs">
+        <button id="tabChats" class="on">Chats</button>
+        <button id="tabTags"># Hashtags</button>
+      </nav>
+      <div id="statusRow" class="statusrow" aria-label="Status updates"></div>
+      <ul id="convList" class="convs"></ul>
+      <div id="tagPanel" class="tagpanel" hidden>
+        <form id="tagForm" class="tagform">
+          <input id="tagInput" placeholder="Search a hashtag" autocomplete="off" aria-label="Hashtag">
+          <button class="primary">Go</button>
+        </form>
+        <p class="hint pad">Trending in your chats</p>
+        <div id="trending" class="trending"></div>
+      </div>
+      <footer>
+        <button id="meBtn" class="me"><span id="meName"></span><small>Profile and private details</small></button>
+        <button id="installBtn" class="ghost" hidden>📲 Install app</button>
+        <div class="foot-row"><button id="secBtn" class="ghost">🔒 Security</button><button id="logoutBtn" class="ghost">Sign out</button></div>
+      </footer>
+    </aside>
+
+    <section class="chat">
+      <p id="empty" class="empty">Pick a conversation, or press + to start one.<br>Use #hashtags in messages to find them later.</p>
+
+      <div id="pane" hidden>
+        <header class="chat-head">
+          <button id="backBtn" class="tool back" aria-label="Back to chats">‹</button>
+          <span id="headAv" class="av"></span>
+          <div><h2 id="title"></h2><small id="sub"></small></div>
+        </header>
+        <div id="msgs" class="msgs" aria-live="polite"></div>
+        <div id="replyBar" class="replybar" hidden>
+          <div><b id="replyWho"></b><span id="replyText"></span></div>
+          <button type="button" id="replyX" class="tool" aria-label="Cancel">✕</button>
+        </div>
+        <div id="emojiPanel" class="emojis" hidden></div>
+        <form id="composer" class="composer">
+          <input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm" hidden>
+          <button type="button" id="attach" class="tool" aria-label="Attach photo or video">📎</button>
+          <button type="button" id="emojiBtn" class="tool" aria-label="Emoji">😊</button>
+          <input id="text" placeholder="Write a message… use #hashtags" maxlength="2000" autocomplete="off" aria-label="Message">
+          <button class="send" aria-label="Send">➤</button>
+        </form>
+      </div>
+
+      <div id="tagview" class="tagview" hidden>
+        <header class="chat-head">
+          <button id="tagBack" class="tool back" aria-label="Back to chats">‹</button>
+          <div><h2 id="tagTitle"></h2><small id="tagCount"></small></div>
+        </header>
+        <div id="tagResults" class="tagresults"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="blog" class="blog" hidden>
+    <header class="blog-head">
+      <button id="blogBack" class="ghost">‹ Chats</button>
+      <strong class="brand">Commons Blog</strong>
+      <form id="blogSearch"><input id="blogQ" placeholder="Search articles and tags" aria-label="Search articles" autocomplete="off"></form>
+      <button id="writeBtn" class="primary">Write</button>
+      <div id="readbar" class="readbar"></div>
+    </header>
+    <div id="blogBody" class="blog-body"></div>
+  </section>
+
+  <dialog id="newDlg">
+    <form method="dialog" class="dlg">
+      <h3>Start a chat</h3>
+      <div class="seg">
+        <button type="button" data-mode="dm" class="on">One person</button>
+        <button type="button" data-mode="group">Group</button>
+      </div>
+      <label id="gnameWrap" hidden>Group name<input id="gname" maxlength="60"></label>
+      <label>Find members<input id="search" placeholder="Name or username" autocomplete="off"></label>
+      <ul id="results" class="results"></ul>
+      <div id="picked" class="picked"></div>
+      <p id="newErr" class="err" role="alert"></p>
+      <div class="row">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button type="button" id="createBtn" class="primary" hidden>Create group</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="profileDlg">
+    <form id="profileForm" class="dlg">
+      <h3>Your profile</h3>
+      <label>Display name<input name="displayName" maxlength="40" required></label>
+      <label>About you<input name="bio" maxlength="200"></label>
+      <fieldset>
+        <legend>Private details</legend>
+        <p class="hint">Only you can see these. They are encrypted before they are stored.</p>
+        <label>Full name<input name="fullName" maxlength="80"></label>
+        <label>Phone<input name="phone" type="tel" maxlength="30"></label>
+        <label>Address<input name="address" maxlength="200"></label>
+        <label>Private notes<textarea name="notes" rows="4" maxlength="2000"></textarea></label>
+      </fieldset>
+      <p id="profErr" class="err" role="alert"></p>
+      <div class="row">
+        <button type="button" id="profClose" class="ghost">Close</button>
+        <button class="primary">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <section id="feed" class="feedview" hidden></section>
+
+  <section id="jobs" class="jobsview" hidden></section>
+
+  <section id="reels" class="reels" hidden>
+    <header class="reels-head">
+      <button id="reelsBack" class="ghost">‹ Chats</button>
+      <strong>Reels</strong>
+      <span class="head-r"><button id="reelMute" class="ghost" aria-label="Sound on or off">🔊</button><button id="reelPost" class="primary">＋ Post a reel</button></span>
+    </header>
+    <div id="reelFeed" class="reel-feed"></div>
+    <div id="rc" class="rc" hidden>
+      <div class="rc-card">
+        <header><b id="rcTitle">Comments</b><button id="rcClose" class="tool" aria-label="Close comments">✕</button></header>
+        <div id="rcList" class="rc-list"></div>
+        <form id="rcForm" class="rc-form"><input id="rcText" maxlength="500" placeholder="Add a comment…" autocomplete="off" aria-label="Comment"><button class="primary">Post</button></form>
+      </div>
+    </div>
+  </section>
+
+  <div id="sv" class="sv" hidden role="dialog" aria-label="Status viewer">
+    <div id="svBars" class="sv-bars"></div>
+    <header class="sv-head">
+      <span id="svAv" class="av sm"></span>
+      <div><b id="svName"></b><small id="svTime"></small></div>
+      <span class="sv-actions"><button id="svViews" class="sv-btn" hidden></button><button id="svDel" class="sv-btn" hidden>Delete</button><button id="svClose" class="sv-btn" aria-label="Close">✕</button></span>
+    </header>
+    <div id="svStage" class="sv-stage"></div>
+    <p id="svCaption" class="sv-cap"></p>
+    <button id="svPrev" class="sv-nav l" aria-label="Previous"></button>
+    <button id="svNext" class="sv-nav r" aria-label="Next"></button>
+  </div>
+
+  <dialog id="stDlg">
+    <form class="dlg" onsubmit="return false">
+      <h3>Add to your status</h3>
+      <p class="hint">Your status disappears after 24 hours. Everyone in the community can see it.</p>
+      <div class="seg"><button type="button" data-k="media" class="on">Photo / video</button><button type="button" data-k="text">Text</button></div>
+      <div id="stMedia">
+        <input type="file" id="stFile" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm" aria-label="Photo or video">
+        <div id="stPrev" class="st-prev"></div>
+        <label>Caption (optional)<input id="stCap" maxlength="300"></label>
+      </div>
+      <div id="stText" hidden>
+        <textarea id="stTxt" class="bg0" maxlength="300" rows="5" placeholder="Type a status" aria-label="Status text"></textarea>
+        <div id="stSw" class="swatches"></div>
+      </div>
+      <p id="stErr" class="err" role="alert"></p>
+      <div class="row"><button type="button" class="ghost" id="stCancel">Cancel</button><button type="button" class="primary" id="stPost">Share</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="vwDlg">
+    <div class="dlg"><h3>Viewed by</h3><ul id="vwList" class="vwlist"></ul><div class="row"><button type="button" class="ghost" id="vwClose">Close</button></div></div>
+  </dialog>
+
+  <dialog id="rpDlg">
+    <form class="dlg" onsubmit="return false">
+      <h3>Post a reel</h3>
+      <p class="hint">Short vertical videos work best. MP4 or WebM, up to 60 seconds and 50 MB.</p>
+      <input type="file" id="rpFile" accept="video/mp4,video/webm" aria-label="Reel video">
+      <video id="rpPrev" class="rp-prev" controls playsinline hidden></video>
+      <label>Caption<input id="rpCap" maxlength="300" placeholder="Say something about your reel"></label>
+      <p id="rpErr" class="err" role="alert"></p>
+      <div class="row"><button type="button" class="ghost" id="rpCancel">Cancel</button><button type="button" class="primary" id="rpGo">Post reel</button></div>
+    </form>
+  </dialog>
+
+  <p id="toast" role="status" hidden></p>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/format.js"></script>
+  <script src="/js/markdown.js"></script>
+  <script src="/js/blog.js"></script>
+  <script src="/js/social.js"></script>
+  <script src="/js/account.js"></script>
+  <script src="/js/feed.js"></script>
+  <script src="/js/jobs.js"></script>
+  <script src="/js/pwa.js"></script>
+</body>
+</html>

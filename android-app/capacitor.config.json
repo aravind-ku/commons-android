@@ -1,0 +1,12 @@
+{
+  "appId": "com.hai.commons",
+  "appName": "Commons",
+  "webDir": "www",
+  "server": {
+    "url": "https://10.26.59.62:3000",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

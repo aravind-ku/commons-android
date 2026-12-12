@@ -1,0 +1,18 @@
+# Start:  docker compose up -d        Stop:  docker compose down        Logs:  docker compose logs -f
+services:
+  commons:
+    image: YOUR_DOCKERHUB_USERNAME/commons:latest
+    build: .
+    container_name: commons
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: docker.env
+    environment:
+      HTTPS_ONLY: "0"      # change to "1" once the site is served over HTTPS
+    volumes:
+      - commons-data:/app/data
+      - commons-uploads:/app/uploads
+volumes:
+  commons-data:
+  commons-uploads:
